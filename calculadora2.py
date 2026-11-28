@@ -1,5 +1,7 @@
 import tkinter as tk
+from pathlib import Path
 import subprocess
+import sys
 
 
 def binario_para_decimal():
@@ -27,7 +29,8 @@ def octal_para_decimal():
         resultado.config(text="Erro: Por favor, digite um número octal válido.")
 
 def executar_script():
-    subprocess.Popen(["python", "main.py"])
+    script = Path(__file__).with_name("main.py")
+    subprocess.Popen([sys.executable, str(script)])
 
 root = tk.Tk()
 root.title("Conversão para decimal")
@@ -53,7 +56,7 @@ botao_octal.grid(row=4, column=0, columnspan=2, pady=5)
 resultado = tk.Label(frame, text="")
 resultado.grid(row=5, column=0, columnspan=2, pady=5)
 
-botao_executar = tk.Button(frame, text="Calculadora Decimal", command=executar_script)
+botao_executar = tk.Button(frame, text="Abrir calculadora principal", command=executar_script)
 botao_executar.grid(row=6, column=0, columnspan=2, pady=5)
 
 root.mainloop()
